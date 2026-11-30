@@ -182,9 +182,10 @@ The server's complete JSON response, as a dict. Besides the result of the operat
 
 Export the database to files.
 
-This function performs a logical export.
-It writes the schema, data, and optionally the templates and user profiles of the selected graphs to the folder that you specify.
-To recreate the database from the export, use `importDatabase()` on the same TigerGraph instance or on another instance that runs the same TigerGraph version.
+This function performs a logical export to the folder that you specify.
+With the default settings, the export includes the schema, queries, loading jobs, user-defined functions (UDFs), data sources, and data.
+When `graphNames` is `["*"]`, the default, the export also includes users, roles, secrets, and tokens.
+To recreate the database from the export, use `importDatabase()`.
 
 An export complements a backup but doesn't replace it.
 A backup copies the whole database so that you can restore it after a failure.
@@ -194,10 +195,10 @@ For details, see xref:tigergraph-server:backup-and-restore:database-import-expor
 ==== Parameters:
 * `path (str)`: The path where the database export will be saved.
 * `graphNames (list, optional)`: List of graph names to export. Defaults to ["&#42;"] for all graphs.
-* `schema (bool, optional)`: Whether to export schema. Defaults to False.
-* `template (bool, optional)`: Whether to export templates. Defaults to False.
-* `data (bool, optional)`: Whether to export data. Defaults to False.
-* `users (bool, optional)`: Whether to export users. Defaults to False.
+* `schema (bool, optional)`: If `True`, export only the graph schema. Defaults to False.
+* `template (bool, optional)`: If `True`, export only the schema, queries, loading jobs, and UDFs. Defaults to False.
+* `data (bool, optional)`: Use with `schema` or `template`. If `True`, also export the data. Defaults to False.
+* `users (bool, optional)`: Use with `schema` or `template`. If `True`, also export users, role assignments, secrets, and tokens. Defaults to False.
 * `password (str, optional)`: Password for the export operation.
 * `separator (str, optional)`: Field separator character. Defaults to "".
 * `eol (str, optional)`: End of line character. Defaults to "".
@@ -237,13 +238,20 @@ The server's complete JSON response, as a dict. Besides the result of the import
 
 Get GSQL version information.
 
+[NOTE]
+====
+In pyTigerGraph 2.0.5 and earlier, this function raises an exception on TigerGraph 4.x.
+The server returns the version as plain text, but the function tries to parse it as JSON.
+A fix is planned for an upcoming pyTigerGraph patch release.
+====
+
 [discrete]
 ==== Parameter:
 * `verbose (bool, optional)`: Whether to return detailed version information. Defaults to False.
 
 [discrete]
 ==== Returns:
-dict: The response from the database containing the GSQL version information.
+The GSQL version information. Because of the issue described in the note, the function raises an exception on TigerGraph 4.x instead of returning a value.
 
 [discrete]
 ==== Endpoints:

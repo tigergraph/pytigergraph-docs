@@ -38,6 +38,9 @@ Retrieves the schema version of the graph.
 To get the version, this function runs a minimal interpreted query that only prints `OK`, and reads the schema version from the query response.
 The query doesn't read any graph data.
 
+The schema version is database-wide, so all graphs share it.
+It starts at 0 and increases each time a schema change job runs.
+
 [discrete]
 ==== Returns:
 The schema version as an integer, or `None` if the response doesn't contain a schema version.

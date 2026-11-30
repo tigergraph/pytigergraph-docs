@@ -65,6 +65,9 @@ These corrections also apply to the documentation for earlier versions.
 * Async `runInterpretedQuery()` now passes string and vertex values with spaces, quotes, symbols, or non-ASCII characters exactly as given, matching the sync client.
 * `runInstalledQuery()` now handles vertex IDs that contain `&` or `#` in GET mode, and IDs that contain `%` in POST mode, for both sync and async clients.
 
+=== Known issues:
+* `getGSQLVersion()` raises an exception on TigerGraph 4.x. The server returns the version as plain text, but the function tries to parse it as JSON. A fix is planned for an upcoming patch release.
+
 == [2.0.4] - 2026-05-18
 
 === Fixed:
