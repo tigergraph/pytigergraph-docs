@@ -66,7 +66,7 @@ These corrections also apply to the documentation for earlier versions.
 * `runInstalledQuery()` now handles vertex IDs that contain `&` or `#` in GET mode, and IDs that contain `%` in POST mode, for both sync and async clients.
 
 === Known issues:
-* `getGSQLVersion()` raises an exception on TigerGraph 4.x. The server returns the version as plain text, but the function tries to parse it as JSON. A fix is planned for an upcoming patch release.
+* `getGSQLVersion()` raises an exception on TigerGraph 4.x. The server returns the version as plain text, but the function tries to parse it as JSON. A fix is planned for an upcoming release.
 
 == [2.0.4] - 2026-05-18
 
@@ -92,8 +92,8 @@ These corrections also apply to the documentation for earlier versions.
 === Added:
 * Schema change job management: `createSchemaChangeJob()`, `getSchemaChangeJobs()`, `runSchemaChangeJob()`, and `dropSchemaChangeJobs()`.
 * `createGraph()` accepts `vertexTypes` and `edgeTypes` to include existing global types. Pass `["*"]` to include all global types.
-* `runSchemaChange()` accepts a `force` parameter and, on TigerGraph 4.0 and later, `dict` input and global schema changes.
-* `useGraph()` and `useGlobal()` switch the graph context at runtime, like `USE GRAPH` and `USE GLOBAL` in GSQL. You can use `useGlobal()` as a context manager.
+* `runSchemaChange()` accepts a `force` parameter and, on TigerGraph 4.1 and later, `dict` input and global schema changes.
+* xref:core-functions:base.adoc#_usegraph[`useGraph()`] and xref:core-functions:base.adoc#_useglobal[`useGlobal()`] switch the graph context at runtime, like `USE GRAPH` and `USE GLOBAL` in GSQL. You can use `useGlobal()` as a context manager.
 * `getReservedKeywords()` and `isReservedKeyword()` return GSQL reserved keywords.
 * `installQueries()` accepts a `wait` parameter.
 * `customizeHeader()` accepts `threadLimit` and `memoryLimit` to set query resource limits for the connection.

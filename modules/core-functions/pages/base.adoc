@@ -25,7 +25,7 @@ print(conn.echo())
 == Methods
 
 === \__init__()
-`__init__(host: str = "http://127.0.0.1", graphname: str = "MyGraph", gsqlSecret: str = "", username: str = "tigergraph", password: str = "tigergraph", tgCloud: bool = False, restppPort: Union[int, str] = None, gsPort: Union[int, str] = None, gsqlVersion: str = "", version: str = "", apiToken: str = "", useCert: bool = None, certPath: str = None, debug: bool = None, sslPort: Union[int, str] = "443", gcp: bool = False, jwtToken: str = "")`
+`__init__(host: str = "http://127.0.0.1", graphname: str = "", gsqlSecret: str = "", username: str = "tigergraph", password: str = "tigergraph", tgCloud: bool = False, restppPort: Union[int, str] = None, gsPort: Union[int, str] = None, gsqlVersion: str = "", version: str = "", apiToken: str = "", useCert: bool = None, certPath: str = None, debug: bool = None, sslPort: Union[int, str] = "443", gcp: bool = False, jwtToken: str = "")`
 
 Initiate a connection object.
 
@@ -34,7 +34,7 @@ Initiate a connection object.
 * `host`: The host name or IP address of the TigerGraph server. Make sure to include the
 protocol (http:// or https://). If `certPath` is `None` and the protocol is https,
 a self-signed certificate will be used.
-* `graphname`: The graph name for running queries. **Required** - must be specified.
+* `graphname`: The graph name for running queries. Optional. If you don't specify it, the connection uses the global scope. To set or change the graph later, use `useGraph()`.
 * `gsqlSecret`: The secret key for GSQL.  +
 See https://docs.tigergraph.com/tigergraph-server/current/user-access/managing-credentials#_secrets.[this] for more details.
 * `username`: The username on the TigerGraph server.
@@ -57,6 +57,37 @@ being connected to.
 [discrete]
 ==== Raises:
 TigerGraphException: In case on invalid URL scheme.
+
+=== useGraph()
+`useGraph(graphName: str = "")`
+
+Switch this connection to the scope of a specific graph.
+This is the same as the GSQL `USE GRAPH <graphName>` command.
+After this call, operations that take an optional graph name use this graph by default.
+
+If `graphName` is omitted or empty, this function behaves the same as `useGlobal()`.
+
+[discrete]
+==== Parameter:
+* `graphName`: The name of the graph to use. Omit it, or pass an empty string, for the global scope.
+
+
+=== useGlobal()
+`useGlobal()`
+
+Switch this connection to the global scope.
+This is the same as the GSQL `USE GLOBAL` command.
+After this call, operations that take an optional graph name use the global scope by default.
+
+You can also use it as a context manager to switch to the global scope temporarily.
+When the `with` block ends, the connection's previous graph is restored.
+
+[source,python]
+----
+with conn.useGlobal():
+    conn.getSchemaChangeJobs()   # runs in the global scope
+# conn.graphname is restored here
+----
 
 
 === close()

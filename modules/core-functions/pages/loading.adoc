@@ -152,7 +152,7 @@ The server's complete JSON response, as a dict. Besides the result of the update
 
 [discrete]
 ==== Endpoint:
-- `PUT /gsql/v1/loading-jobs/<job_name>?graph=<graph_name>`
+- `PUT /gsql/v1/loading-jobs?graph=<graph_name>`
 See xref:tigergraph-server:API:gsql-endpoints.adoc#_upload_a_loading_job[Upload a loading job]
 
 
@@ -217,8 +217,8 @@ A dict with at least a ``"message"`` key describing the outcome.
 
 [discrete]
 ==== Endpoint:
-- `DELETE /gsql/v1/loading-jobs/<job_name>?graph=<graph_name>` (In TigerGraph versions >= 4.0)
-- Falls back to GSQL ``DROP JOB`` for TigerGraph versions < 4.0
+- `DELETE /gsql/v1/loading-jobs/<job_name>?graph=<graph_name>` (In TigerGraph versions >= 4.1)
+- Falls back to GSQL ``DROP JOB`` for TigerGraph versions < 4.1
 
 
 === abortLoadingJobs()
@@ -237,7 +237,7 @@ The server's complete JSON response, as a dict. Besides the result of the abort,
 
 [discrete]
 ==== Endpoint:
-- `POST /gsql/v1/loading-jobs/abort?graph=<graph_name>`
+- `GET /gsql/v1/loading-jobs/abort?graph=<graph_name>&jobId=<job_id>`
 See xref:tigergraph-server:API:gsql-endpoints.adoc#_abort_loading_jobs[Abort loading jobs]
 
 
@@ -257,7 +257,7 @@ The server's complete JSON response, as a dict. Besides the result of the abort,
 
 [discrete]
 ==== Endpoint:
-- `POST /gsql/v1/loading-jobs/abort?graph=<graph_name>`
+- `GET /gsql/v1/loading-jobs/abort?graph=<graph_name>&jobId=<job_id>`
 See xref:tigergraph-server:API:gsql-endpoints.adoc#_abort_one_loading_job
 
 
@@ -276,7 +276,7 @@ The server's complete JSON response, as a dict. Besides the result of the resume
 
 [discrete]
 ==== Endpoint:
-- `POST /gsql/v1/loading-jobs/resume?graph=<graph_name>`
+- `GET /gsql/v1/loading-jobs/resume/<job_id>`
 See xref:tigergraph-server:API:gsql-endpoints.adoc#_resume_loading_job
 
 

@@ -50,7 +50,7 @@ The server's complete JSON response, as a dict. Besides the query content, it in
 
 [discrete]
 ==== Endpoints:
-- `GET /gsql/v1/queries/{queryName}` (In TigerGraph versions >= 4.0)
+- `GET /gsql/v1/queries/{queryName}` (In TigerGraph versions >= 4.1)
 
 
 === createQuery()
@@ -69,8 +69,8 @@ A dict with at least a ``"message"`` key describing the outcome.
 
 [discrete]
 ==== Endpoints:
-- `POST /gsql/v1/queries` (In TigerGraph versions >= 4.0)
-- Falls back to GSQL ``CREATE QUERY`` for TigerGraph versions < 4.0
+- `POST /gsql/v1/queries` (In TigerGraph versions >= 4.1)
+- Falls back to GSQL ``CREATE QUERY`` for TigerGraph versions < 4.1
 
 
 === dropQueries()
@@ -88,8 +88,9 @@ A dict with at least a ``"message"`` key describing the outcome.
 
 [discrete]
 ==== Endpoints:
-- `DELETE /gsql/v1/queries/{queryName}` (In TigerGraph versions >= 4.0)
-- Falls back to GSQL ``DROP QUERY`` for TigerGraph versions < 4.0
+- `DELETE /gsql/v1/queries/{queryName}` when `queryName` is a string (In TigerGraph versions >= 4.1)
+- `DELETE /gsql/v1/queries?query=<query_name>` when `queryName` is a list (In TigerGraph versions >= 4.1)
+- Falls back to GSQL ``DROP QUERY`` for TigerGraph versions < 4.1
 
 
 === checkQuerySemantic()
@@ -107,7 +108,7 @@ The server's complete JSON response, as a dict. Besides the result of the semant
 
 [discrete]
 ==== Endpoints:
-- `POST /gsql/v1/internal/check/query` (In TigerGraph versions >= 4.0)
+- `POST /gsql/v1/internal/check/query` (In TigerGraph versions >= 4.1)
 
 
 === getQueryInfo()
@@ -126,7 +127,7 @@ The server's complete JSON response, as a dict. Besides the query information, i
 
 [discrete]
 ==== Endpoints:
-- `GET /gsql/v1/queries/info` (In TigerGraph versions >= 4.0)
+- `GET /gsql/v1/queries/info` (In TigerGraph versions >= 4.1)
 
 
 === listQueryNames()
@@ -140,7 +141,7 @@ The names of the queries on the graph, from the `results` field of the server re
 
 [discrete]
 ==== Endpoints:
-- `GET /gsql/v1/queries` (In TigerGraph versions >= 4.0)
+- `GET /gsql/v1/queries` (In TigerGraph versions >= 4.1)
 
 
 === getInstalledQueries()
@@ -165,6 +166,8 @@ The installed queries in the requested format.
 
 === installQueries()
 `installQueries(queries: Union[str, list], flag: Union[str, list] = None, wait: bool = True) -> str`
+
+This function requires TigerGraph 4.1 or later.
 
 Installs one or more queries.
 
@@ -195,6 +198,8 @@ See https://docs.tigergraph.com/tigergraph-server/current/api/built-in-endpoints
 === getQueryInstallationStatus()
 `getQueryInstallationStatus(requestId: str) -> dict`
 
+This function requires TigerGraph 4.1 or later.
+
 Checks the status of query installation.
 
 [discrete]
@@ -207,7 +212,7 @@ A dictionary containing the installation status.
 
 [discrete]
 ==== Endpoints:
-GET /gsql/queries/install/{request_id}
+GET /gsql/v1/queries/install/{request_id}
  +
 See https://docs.tigergraph.com/tigergraph-server/current/api/built-in-endpoints#_check_query_installation_status[this] for more details.
 
@@ -469,7 +474,7 @@ See xref:tigergraph-server:API:built-in-endpoints.adoc#_show_query_performance[S
 === describeQuery()
 `describeQuery(queryName: str, queryDescription: str, parameterDescriptions: dict)`
 
-DEPRECATED: Use updateQueryDescription() instead. Add a query description and parameter descriptions. Only supported on versions of TigerGraph >= 4.0.0.
+DEPRECATED: Use updateQueryDescription() instead. Add a query description and parameter descriptions. Only supported on versions of TigerGraph >= 4.1.0.
 
 [discrete]
 ==== Parameters:
@@ -490,7 +495,7 @@ The server's complete JSON response, as a dict. Besides the result of the update
 === updateQueryDescription()
 `updateQueryDescription(queryName: str, queryDescription: str, parameterDescriptions: dict)`
 
-Add a query description and parameter descriptions. Only supported on versions of TigerGraph >= 4.0.0.
+Add a query description and parameter descriptions. Only supported on versions of TigerGraph >= 4.1.0.
 
 [discrete]
 ==== Parameters:
@@ -511,7 +516,7 @@ The server's complete JSON response, as a dict. Besides the result of the update
 === getQueryDescription()
 `getQueryDescription(queryName = "all")`
 
-Get the description of a query. Only supported on versions of TigerGraph >= 4.0.0.
+Get the description of a query. Only supported on versions of TigerGraph >= 4.1.0.
 
 [discrete]
 ==== Parameter:
@@ -532,7 +537,7 @@ The description of the query(ies).
 === dropQueryDescription()
 `dropQueryDescription(queryName: str, dropParamDescriptions: bool = True)`
 
-Drop the description of a query. Only supported on versions of TigerGraph >= 4.0.0.
+Drop the description of a query. Only supported on versions of TigerGraph >= 4.1.0.
 
 [discrete]
 ==== Parameters:

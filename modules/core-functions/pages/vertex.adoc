@@ -53,12 +53,8 @@ Returns the names and types of the embedding attributes of the vertex type.
 
 [discrete]
 ==== Returns:
-A list of (vector_name, vector_type) tuples.
-The format of vector_type is one of
-- "scalar_type"
-- "complex_type(scalar_type)"
-- "map_type(key_type,value_type)"
-and it is a string.
+A list of `(vector_name, attribute)` tuples, one for each embedding attribute of the vertex type.
+`vector_name` is the name of the embedding attribute, and `attribute` is the full attribute definition from the vertex type schema, as a dict.
 
 
 === getVectorStatus()

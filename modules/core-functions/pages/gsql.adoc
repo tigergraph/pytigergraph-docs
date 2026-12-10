@@ -90,7 +90,7 @@ The server's complete JSON response, as a dict. Besides the status of the reques
 
 [discrete]
 ==== Endpoints:
-- `GET /gsql/v1/statements/{requestId}` (In TigerGraph versions >= 4.0)
+- `GET /gsql/v1/statements/{requestId}` (In TigerGraph versions >= 4.1)
 
 
 === cancelAsyncRequest()
@@ -108,7 +108,7 @@ The server's complete JSON response, as a dict. Besides the result of the cancel
 
 [discrete]
 ==== Endpoints:
-- `PUT /gsql/v1/statements/{requestId}/cancel` (In TigerGraph versions >= 4.0)
+- `PUT /gsql/v1/statements/{requestId}/cancel` (In TigerGraph versions >= 4.1)
 
 
 === recoverCatalog()
@@ -126,7 +126,7 @@ The server's complete JSON response, as a dict. Besides the result of the recove
 
 [discrete]
 ==== Endpoints:
-- `POST /gsql/v1/schema/recover` (In TigerGraph versions >= 4.0)
+- `POST /gsql/v1/schema/recover` (In TigerGraph versions >= 4.1)
 
 
 === clearGraphStore()
@@ -150,7 +150,7 @@ The server's complete JSON response, as a dict. Besides the result of the operat
 
 [discrete]
 ==== Endpoints:
-- `GET /gsql/v1/clear-store` (In TigerGraph versions >= 4.0)
+- `GET /gsql/v1/clear-store` (In TigerGraph versions >= 4.1)
 
 
 === dropAll()
@@ -174,17 +174,19 @@ The server's complete JSON response, as a dict. Besides the result of the operat
 
 [discrete]
 ==== Endpoints:
-- `GET /gsql/v1/drop-all` (In TigerGraph versions >= 4.0)
+- `GET /gsql/v1/drop-all` (In TigerGraph versions >= 4.1)
 
 
 === exportDatabase()
-`exportDatabase(path: str, graphNames: list = None, schema: bool = False, template: bool = False, data: bool = False, users: bool = False, password: str = None, separator: str = "", eol: str = "") -> dict`
+`+exportDatabase(path: str, graphNames: list = None, schema: bool = False, template: bool = False, data: bool = False, users: bool = False, password: str = None, separator: str = "^]", eol: str = "^\") -> dict+`
 
 Export the database to files.
 
 This function performs a logical export to the folder that you specify.
 With the default settings, the export includes the schema, queries, loading jobs, user-defined functions (UDFs), data sources, and data.
 When `graphNames` is `["*"]`, the default, the export also includes users, roles, secrets, and tokens.
+When `graphNames` lists specific graphs, users aren't exported.
+The export is always encrypted with a password. If you don't pass `password`, the connection's password is used.
 To recreate the database from the export, use `importDatabase()`.
 
 An export complements a backup but doesn't replace it.
@@ -197,11 +199,11 @@ For details, see xref:tigergraph-server:backup-and-restore:database-import-expor
 * `graphNames (list, optional)`: List of graph names to export. Defaults to ["&#42;"] for all graphs.
 * `schema (bool, optional)`: If `True`, export only the graph schema. Defaults to False.
 * `template (bool, optional)`: If `True`, export only the schema, queries, loading jobs, and UDFs. Defaults to False.
-* `data (bool, optional)`: Use with `schema` or `template`. If `True`, also export the data. Defaults to False.
-* `users (bool, optional)`: Use with `schema` or `template`. If `True`, also export users, role assignments, secrets, and tokens. Defaults to False.
-* `password (str, optional)`: Password for the export operation.
-* `separator (str, optional)`: Field separator character. Defaults to "".
-* `eol (str, optional)`: End of line character. Defaults to "".
+* `data (bool, optional)`: Use with `schema` or `template`. If `True`, also export the data. Using `data` without `schema` or `template` raises an error. Defaults to False.
+* `users (bool, optional)`: Use with `schema` or `template`. If `True`, also export users, role assignments, secrets, and tokens. Using `users` without `schema` or `template` raises an error. Defaults to False.
+* `password (str, optional)`: Password that encrypts the export. Defaults to the connection's password.
+* `separator (str, optional)`: Field separator character. Defaults to `+^]+`, the group separator character (`\u001d`).
+* `eol (str, optional)`: End of line character. Defaults to `+^\+`, the file separator character (`\u001c`).
 
 [discrete]
 ==== Returns:
@@ -209,7 +211,7 @@ The server's complete JSON response, as a dict. Besides the result of the export
 
 [discrete]
 ==== Endpoints:
-- `POST /gsql/v1/db-export` (In TigerGraph versions >= 4.0)
+- `POST /gsql/v1/db-export` (In TigerGraph versions >= 4.1)
 
 
 === importDatabase()
@@ -230,7 +232,7 @@ The server's complete JSON response, as a dict. Besides the result of the import
 
 [discrete]
 ==== Endpoints:
-- `POST /gsql/v1/db-import` (In TigerGraph versions >= 4.0)
+- `POST /gsql/v1/db-import` (In TigerGraph versions >= 4.1)
 
 
 === getGSQLVersion()
@@ -242,7 +244,7 @@ Get GSQL version information.
 ====
 In pyTigerGraph 2.0.5 and earlier, this function raises an exception on TigerGraph 4.x.
 The server returns the version as plain text, but the function tries to parse it as JSON.
-A fix is planned for an upcoming pyTigerGraph patch release.
+A fix is planned for an upcoming pyTigerGraph release.
 ====
 
 [discrete]
@@ -255,7 +257,7 @@ The GSQL version information. Because of the issue described in the note, the fu
 
 [discrete]
 ==== Endpoints:
-- `GET /gsql/v1/version` (In TigerGraph versions >= 4.0)
+- `GET /gsql/v1/version` (In TigerGraph versions >= 4.1)
 
 
 === getReservedKeywords()

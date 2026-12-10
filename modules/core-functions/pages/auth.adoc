@@ -12,22 +12,22 @@ All functions in this module are called as methods on a link:https://docs.tigerg
 
 Lists all secrets for the current user.
 
-For TigerGraph versions >= 4.0, uses the REST API endpoint.
+For TigerGraph versions >= 4.1, uses the REST API endpoint.
 For older versions, uses the GSQL command.
 
 [discrete]
 ==== Parameters:
 * `userName (str, optional)`: The user name for whom to list secrets. If not provided (TigerGraph 4.x only),
 lists secrets for the default logged-in user. This parameter is only
-supported in TigerGraph >= 4.0.
+supported in TigerGraph >= 4.1.
 * `alias (str, optional)`: The alias of a specific secret to retrieve. If not provided, all secrets
-are returned. This parameter is only supported in TigerGraph >= 4.0.
+are returned. This parameter is only supported in TigerGraph >= 4.1.
 * `createNew (bool, optional)`: If True and no secrets are found (or the specified alias is not found),
 automatically create a new secret. Defaults to False.
 When creating a new secret: +
 - If `alias` is provided, creates a secret with that alias.
 - If `alias` is not provided, creates a secret with auto-generated alias.
-This parameter is only supported in TigerGraph >= 4.0.
+This parameter is only supported in TigerGraph >= 4.1.
 
 [discrete]
 ==== Returns:
@@ -35,16 +35,16 @@ A dictionary of `alias: secret_string` pairs.
 
 [discrete]
 ==== Notes:
-In TigerGraph versions < 4.0, this function returns the masked version of the secret.
+In TigerGraph versions < 4.1, this function returns the masked version of the secret.
 The original value of the secret cannot be retrieved after creation.
-In TigerGraph versions >= 4.0, the REST API returns secrets in plain text.
-If `createNew` is True in TigerGraph < 4.0, this parameter is ignored.
+In TigerGraph versions >= 4.1, the REST API returns secrets in plain text.
+If `createNew` is True in TigerGraph < 4.1, this parameter is ignored.
 
 [discrete]
 ==== Endpoints:
-- `GET /gsql/v1/secrets?userName=<user>` (In TigerGraph versions >= 4.0)
-- `GET /gsql/v1/secrets/<alias>` (In TigerGraph versions >= 4.0, when alias is provided)
-- GSQL: `SHOW SECRET` (In TigerGraph versions < 4.0)
+- `GET /gsql/v1/secrets?userName=<user>` (In TigerGraph versions >= 4.1)
+- `GET /gsql/v1/secrets/<alias>` (In TigerGraph versions >= 4.1, when alias is provided)
+- GSQL: `SHOW SECRET` (In TigerGraph versions < 4.1)
 
 
 === createSecret()
@@ -52,7 +52,7 @@ If `createNew` is True in TigerGraph < 4.0, this parameter is ignored.
 
 Creates a secret for generating authentication tokens.
 
-For TigerGraph versions >= 4.0, uses the REST API endpoint.
+For TigerGraph versions >= 4.1, uses the REST API endpoint.
 For older versions, uses the GSQL command.
 
 [discrete]
@@ -60,10 +60,10 @@ For older versions, uses the GSQL command.
 * `alias (str, optional)`: The alias of the secret. If not provided, a random alias starting with
 `AUTO_GENERATED_ALIAS_` followed by a random 7-character string will be generated.
 * `value (str, optional)`: The secret value. If not provided (TigerGraph 4.x only), a random 32-character
-string will be generated. This parameter is only supported in TigerGraph >= 4.0.
+string will be generated. This parameter is only supported in TigerGraph >= 4.1.
 * `userName (str, optional)`: The user name for whom the secret is created. If not provided (TigerGraph 4.x only),
 the secret is created for the default logged-in user. This parameter is only
-supported in TigerGraph >= 4.0.
+supported in TigerGraph >= 4.1.
 * `withAlias (bool, optional)`: Return the new secret as an `{"alias": "secret"}` dictionary. This can be useful if
 an alias was not provided, for example if it is auto-generated.
 
@@ -80,8 +80,8 @@ should not be necessary and should not be executable by generic users.
 
 [discrete]
 ==== Endpoints:
-- `POST /gsql/v1/secrets` (In TigerGraph versions >= 4.0)
-- GSQL: `CREATE SECRET [<alias>]` (In TigerGraph versions < 4.0)
+- `POST /gsql/v1/secrets` (In TigerGraph versions >= 4.1)
+- GSQL: `CREATE SECRET [<alias>]` (In TigerGraph versions < 4.1)
 
 
 === dropSecret()
@@ -89,7 +89,7 @@ should not be necessary and should not be executable by generic users.
 
 Drops a secret.
 
-For TigerGraph versions >= 4.0, uses the REST API endpoint.
+For TigerGraph versions >= 4.1, uses the REST API endpoint.
 For older versions, uses the GSQL command.
 
  +
@@ -101,12 +101,12 @@ See https://docs.tigergraph.com/tigergraph-server/current/user-access/managing-c
 * `ignoreErrors`: Ignore errors arising from trying to drop non-existent secrets.
 * `userName (str, optional)`: The user name for whom to drop secrets. If not provided (TigerGraph 4.x only),
 drops secrets for the default logged-in user. This parameter is only
-supported in TigerGraph >= 4.0.
+supported in TigerGraph >= 4.1.
 
 [discrete]
 ==== Returns:
-For TigerGraph versions < 4.0: Returns the GSQL response string.
-For TigerGraph versions >= 4.0: Returns the REST API response dictionary.
+For TigerGraph versions < 4.1: Returns the GSQL response string.
+For TigerGraph versions >= 4.1: Returns the REST API response dictionary.
 
 [discrete]
 ==== Raises:
@@ -115,9 +115,9 @@ For TigerGraph versions >= 4.0: Returns the REST API response dictionary.
 
 [discrete]
 ==== Endpoints:
-- `DELETE /gsql/v1/secrets/<alias>` (In TigerGraph versions >= 4.0, for single alias without userName)
-- `DELETE /gsql/v1/secrets?userName=<user>` (In TigerGraph versions >= 4.0, with payload)
-- GSQL: `DROP SECRET <secret> or <alias>` (In TigerGraph versions < 4.0)
+- `DELETE /gsql/v1/secrets/<alias>` (In TigerGraph versions >= 4.1, for single alias without userName)
+- `DELETE /gsql/v1/secrets?userName=<user>` (In TigerGraph versions >= 4.1, with payload)
+- GSQL: `DROP SECRET <secret> or <alias>` (In TigerGraph versions < 4.1)
 
 
 === getToken()
@@ -262,6 +262,6 @@ The server's complete JSON response, as a dict. Besides the token validation res
 
 [discrete]
 ==== Endpoints:
-- `POST /gsql/v1/tokens/check` (In TigerGraph versions >= 4.0)
+- `POST /gsql/v1/tokens/check` (In TigerGraph versions >= 4.1)
 
 

@@ -39,7 +39,8 @@ To get the version, this function runs a minimal interpreted query that only pri
 The query doesn't read any graph data.
 
 The schema version is database-wide, so all graphs share it.
-It starts at 0 and increases each time a schema change job runs.
+A new database starts at version 0, and the version increases by 1 each time a schema change job runs.
+A graph created later reports the current database version, not 0.
 
 [discrete]
 ==== Returns:
@@ -117,7 +118,7 @@ The server's complete JSON response, as a dict. Besides the result of the creati
 
 [discrete]
 ==== Endpoints:
-- `POST /gsql/v1/schema/vertices` (In TigerGraph versions >= 4.0)
+- `POST /gsql/v1/schema/vertices` (In TigerGraph versions >= 4.1)
 
 
 === createGlobalVerticesJson()
@@ -140,7 +141,7 @@ The server's complete JSON response, as a dict. Besides the result of the creati
 
 [discrete]
 ==== Endpoints:
-- `POST /gsql/v1/schema/vertices` (In TigerGraph versions >= 4.0)
+- `POST /gsql/v1/schema/vertices` (In TigerGraph versions >= 4.1)
 
 
 === addGlobalVerticesToGraph()
@@ -161,7 +162,7 @@ The server's complete JSON response, as a dict. Besides the result of the additi
 
 [discrete]
 ==== Endpoints:
-- `POST /gsql/v1/schema/vertices` (In TigerGraph versions >= 4.0)
+- `POST /gsql/v1/schema/vertices` (In TigerGraph versions >= 4.1)
 
 
 === dropVertices()
@@ -186,12 +187,12 @@ The server's complete JSON response, as a dict. Besides the result of the drop, 
 
 [discrete]
 ==== Raises:
-`TigerGraphException` if the function is called on TigerGraph < 4.0,
+`TigerGraphException` if the function is called on TigerGraph < 4.1,
 or if the drop fails and ``ignoreErrors`` is ``False``.
 
 [discrete]
 ==== Endpoints:
-- ``DELETE /gsql/v1/schema/vertices`` (In TigerGraph versions >= 4.0)
+- ``DELETE /gsql/v1/schema/vertices`` (In TigerGraph versions >= 4.1)
 
  +
 See https://docs.tigergraph.com/tigergraph-server/4.2/api/gsql-endpoints#_drop_vertices[this] for more details.
@@ -214,7 +215,7 @@ The server's complete JSON response, as a dict. Besides the validation result, i
 
 [discrete]
 ==== Endpoints:
-- `POST /gsql/v1/schema/check` (In TigerGraph versions >= 4.0)
+- `POST /gsql/v1/schema/check` (In TigerGraph versions >= 4.1)
 
 
 === createGraph()
@@ -236,8 +237,8 @@ A dict with at least a ``"message"`` key describing the outcome.
 
 [discrete]
 ==== Endpoints:
-- `POST /gsql/v1/schema/graphs` (In TigerGraph versions >= 4.0)
-- Falls back to GSQL ``CREATE GRAPH`` for TigerGraph versions < 4.0
+- `POST /gsql/v1/schema/graphs` (In TigerGraph versions >= 4.1)
+- Falls back to GSQL ``CREATE GRAPH`` for TigerGraph versions < 4.1
 
 
 === dropGraph()
@@ -258,8 +259,8 @@ A dict with at least a ``"message"`` key describing the outcome.
 
 [discrete]
 ==== Endpoints:
-- `DELETE /gsql/v1/schema/graphs/{graphName}` (In TigerGraph versions >= 4.0)
-- Falls back to GSQL ``DROP GRAPH`` for TigerGraph versions < 4.0
+- `DELETE /gsql/v1/schema/graphs/{graphName}` (In TigerGraph versions >= 4.1)
+- Falls back to GSQL ``DROP GRAPH`` for TigerGraph versions < 4.1
 
 
 === listGraphs()
@@ -269,12 +270,12 @@ Lists all graphs in the database.
 
 [discrete]
 ==== Returns:
-A list of dicts, each with at least a ``"GraphName"`` key.
+A list of dicts, each with at least a `"graphName"` key.
 
 [discrete]
 ==== Endpoints:
-- `GET /gsql/v1/schema/graphs` (In TigerGraph versions >= 4.0)
-- Falls back to GSQL ``SHOW GRAPH *`` for TigerGraph versions < 4.0
+- `GET /gsql/v1/schema/graphs` (In TigerGraph versions >= 4.1)
+- Falls back to GSQL ``SHOW GRAPH *`` for TigerGraph versions < 4.1
 
 
 === runSchemaChange()
@@ -288,7 +289,7 @@ Supports both local (graph-scoped) and global schema changes.
 ==== Parameters:
 * `gsqlStatements`: Schema change specification in one of two formats: +
 
-**dict (JSON format, TG >= 4.0 only)** — Sent directly to
+**dict (JSON format, TG >= 4.1 only)** — Sent directly to
 ``POST /gsql/v1/schema/change`` as JSON.  Supports keys such as
 ``addVertexTypes``, ``dropVertexTypes``, ``alterVertexTypes``,
 ``addEdgeTypes``, ``dropEdgeTypes``, ``alterEdgeTypes``.
@@ -310,7 +311,7 @@ A dict with at least a ``"message"`` key describing the outcome.
 
 [discrete]
 ==== Endpoints:
-- ``POST /gsql/v1/schema/change`` with JSON body (TG >= 4.0)
+- ``POST /gsql/v1/schema/change`` with JSON body (TG >= 4.1)
 - GSQL schema change job via ``gsql()`` (all versions)
 
 
